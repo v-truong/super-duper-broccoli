@@ -1,0 +1,38 @@
+{
+  "name": "Digital Bank Backend (Spring Boot 3, Java 17)",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+ 
+  // Cấu hình VS Code extensions
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-spring-boot-dashboard",
+        "vscjava.vscode-spring-initializr",
+        "vscjava.vscode-java-test",
+        "pivotal.vscode-spring-boot",
+        "redhat.vscode-yaml",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+ 
+  // Forward port 8080 để test Spring Boot app
+  "forwardPorts": [8080],
+ 
+  // Post-create commands
+  "postCreateCommand": "chmod +x ./gradlew || true && ./gradlew build -x test",
+ 
+  // Mount volume để cache Gradle
+  "mounts": [
+    "source=gradle-cache,target=/home/vscode/.gradle,type=volume"
+  ],
+ 
+  // Các service phụ trợ (Postgres, Redis) có thể định nghĩa trong docker-compose.yml
+    "dockerComposeFile": [
+    "docker-compose.override.yml"
+    ],
+    "service": "app",
+ 
+  "remoteUser": "vscode"
+}

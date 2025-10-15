@@ -1,0 +1,43 @@
+version: "3.9"
+ 
+services:
+  app:
+    # Service chính của devcontainer (Spring Boot)
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    volumes:
+      - ..:/workspace:cached
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: digital_bank
+      DB_PASSWORD: digital_bank
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      - db
+      - redis
+    command: sleep infinity   # giữ container sống, bạn sẽ run app bằng VS Code/Gradle
+ 
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: digital_bank
+      POSTGRES_PASSWORD: digital_bank
+      POSTGRES_DB: digital_bank
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+ 
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+ 
+volumes:
+  db_data:
